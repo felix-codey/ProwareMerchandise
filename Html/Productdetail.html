@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI Proware - Product</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 1.2rem 3rem;
+      font-size: 0.9rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid #e5e5e5;
+      background: #fff;
+    }
+    .breadcrumb a { color: #333; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { color: #bbb; }
+
+    /* Detail layout */
+    .detail-wrap {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Image */
+    .image-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      aspect-ratio: 4/3;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .image-box img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    /* Info */
+    .info-box { padding: 0.5rem 0; }
+
+    .product-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    /* Badges row */
+    .badges {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1.5px solid;
+      letter-spacing: 0.03em;
+    }
+    .badge-cat   { background:#f0f0f0; color:#444; border-color:#ccc; }
+    .badge-sub   { background:#fff8e1; color:#b45309; border-color:#fcd34d; }
+    .badge-avail { background:#f0fdf4; color:#166534; border-color:#86efac; }
+    .badge-unavail { background:#fef2f2; color:#991b1b; border-color:#fca5a5; }
+
+    /* Description */
+    .desc-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #aaa;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .desc-text {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e5e5;
+    }
+    .back-link:hover { color: #111; }
+
+    /* Loading */
+    .loading-box {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 5rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 750px) {
+      .detail-wrap { grid-template-columns: 1fr; gap: 1.5rem; padding: 0 1rem; margin: 1.5rem auto; }
+      .product-title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="/Html/index.html">Catalog</a>
+    <span class="sep">›</span>
+    <span id="breadcrumbName">Loading...</span>
+  </nav>
+
+  <!-- Content -->
+  <div class="detail-wrap" id="detailWrap">
+    <div class="loading-box">Loading product...</div>
+  </div>
+
+  <script>
+    async function loadProduct() {
+      const id = new URLSearchParams(window.location.search).get('id');
+      if (!id) { showError('No product ID.'); return; }
+
+      try {
+        const res = await fetch(`http://localhost:3000/api/products/${id}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        render(await res.json());
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function render(p) {
+      const name        = p.name || p.product_name || 'Unnamed';
+      const price       = p.price ? `₱${parseFloat(p.price).toFixed(2)}` : '₱0.00';
+      const description = p.description || 'No description available.';
+      const category    = p.category || p.category_name || '';
+      const subcategory = p.subcategory || p.subcategory_name || '';
+      const imageUrl    = p.imageUrl || 'https://via.placeholder.com/600x450?text=No+Image';
+      const isActive    = p.is_active === true || p.is_active === 1;
+
+      document.title = `${name} - STI Proware`;
+      document.getElementById('breadcrumbName').textContent = name;
+
+      document.getElementById('detailWrap').innerHTML = `
+        <!-- Image -->
+        <div class="image-box">
+          <img src="${imageUrl}" alt="${esc(name)}"
+            onerror="this.src='https://via.placeholder.com/600x450?text=No+Image'">
+        </div>
+
+        <!-- Info -->
+        <div class="info-box">
+          <h1 class="product-title">${esc(name)}</h1>
+          <div class="price">${price}</div>
+
+          <div class="badges">
+            ${category    ? `<span class="badge badge-cat">${esc(category)}</span>`    : ''}
+            ${subcategory ? `<span class="badge badge-sub">${esc(subcategory)}</span>` : ''}
+            <span class="badge ${isActive ? 'badge-avail' : 'badge-unavail'}">
+              ${isActive ? '✓ AVAILABLE' : '✗ UNAVAILABLE'}
+            </span>
+          </div>
+
+          <p class="desc-label">Description</p>
+          <p class="desc-text">${esc(description)}</p>
+
+          <a href="/Html/index.html" class="back-link">‹ Back to Catalog</a>
+        </div>
+      `;
+    }
+
+    function showError(msg) {
+      document.getElementById('detailWrap').innerHTML = `
+        <div class="loading-box" style="color:#f44336;">
+          <p style="font-size:1.1rem;font-weight:bold;">❌ ${esc(msg)}</p>
+          <a href="/Html/index.html" style="display:inline-block;margin-top:1.5rem;padding:0.75rem 1.5rem;
+            background:#1a237e;color:white;border-radius:8px;text-decoration:none;font-weight:600;">
+            ← Back to Catalog
+          </a>
+        </div>`;
+    }
+
+    function esc(text) {
+      const d = document.createElement('div'); d.textContent = String(text); return d.innerHTML;
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>

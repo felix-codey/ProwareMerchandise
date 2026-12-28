@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI PROWARE</title>
+  <link rel="stylesheet" href="../Css/style.css">
+  <link rel="stylesheet" href="../Css/Media.css">
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- Header Section -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand-section">
+          <div class="brand-logo">
+            <img src="/Html/logosti.jpg" alt="Brand Logo" width="150">
+          </div>
+          <div class="brand-text">
+            <h1>STI Proware - Legazpi</h1>
+            <p>Uniform Selection Portal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="navigation" role="navigation">
+
+        <a href="#" class="nav-link active">Catalog</a>
+        <div class="header-actions">
+          <button class="action-btn" onclick="window.location.href='/Html/AdminGate.html'" title="Admin Access">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Sidebar with Filters -->
+      <aside class="sidebar">
+        <h2>Filters</h2>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search products..." aria-label="Search products">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Categories</h3>
+          <div class="category-list">
+            <div class="category-item active" data-category="all">All Uniforms</div>
+            <div class="category-item" data-category="mens">Men's Uniform</div>
+            <div class="category-item subcategory" data-category="mens-senior">Senior Highschool</div>
+            <div class="category-item subcategory" data-category="mens-junior">Junior Highschool</div>
+            <div class="category-item subcategory" data-category="mens-college">College</div>
+            <div class="category-item subcategory" data-category="mens-staff">Staff & Faculty</div>
+            <div class="category-item" data-category="womens">Women's Uniform</div>
+            <div class="category-item subcategory" data-category="womens-senior">Senior Highschool</div>
+            <div class="category-item subcategory" data-category="womens-junior">Junior Highschool</div>
+            <div class="category-item subcategory" data-category="womens-college">College</div>
+            <div class="category-item subcategory" data-category="womens-staff">Staff & Faculty</div>
+            <div class="category-item" data-category="unisex">Unisex Uniform</div>
+            <div class="category-item subcategory" data-category="pe">PE Uniform</div>
+            <div class="category-item subcategory" data-category="general">Washday Shirt</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Product Grid Area -->
+      <section class="product-area">
+        <div class="products-header">
+          <h2>Available Products</h2>
+          <p class="products-count" id="products-count"> <br> 1.Select each category for each Set of Uniform. <br>2.View
+            the desired Products.</p>
+          <p class="products-count" id="productsCount">Loading Products</p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Product Cards will be generated here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <img src="/Html/logosti.jpg" alt="Brand logo" width="50">
+          </div>
+          <div class="footer-logo-text">
+            <h3>STI Stock Viewer</h3>
+            <p>Proware - Legazpi</p>
+          </div>
+        </div>
+
+        <div class="footer-copyright">
+          © 2025 STI Proware - Legazpi. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/JavaScript/Items.js"></script>
+
+
+  </script>
+</body>
+
+</html>

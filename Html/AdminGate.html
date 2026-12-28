@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access - STI Proware</title>
+    <link rel="stylesheet" href="../Css/Admin.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="loginForm">
+            <div class="header">
+                <div class="icon-container">
+                    <img src="/Html/logosti.jpg" alt="Brand Logo" width="150">
+                </div>
+                <h1>Admin Access</h1>
+                <p class="subtitle">Enter the passcode to continue</p>
+            </div>
+
+            <div class="alert" id="errorAlert"></div>
+            <div class="lock-alert" id="lockAlert"></div>
+
+            <div class="input-group">
+                <label for="passcode">Admin Passcode</label>
+                <div class="password-container">
+                    <input type="password" id="passcode" placeholder="Enter passcode" autocomplete="off">
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        <svg id="eyeIcon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button class="submit-btn" id="submitBtn">Verify Passcode</button>
+            <div class="back-link">
+                <a href="/Html/index.html">← Back to Catalog</a>
+            </div>
+            <div class="security-info">
+                <h3>Security Features:</h3>
+                <ul>
+                    <li>Maximum 3 attempts allowed</li>
+                    <li>3 minutes timer after failed attempts</li>
+                    <li>Session-based access (expires on browser close)</li>
+                </ul>
+                <div>
+                    <div class="demo-code"></div>
+                </div>
+            </div>
+        </div>
+        <div class="success-container" id="successContainer">
+            <div class="header">
+                <div class="success-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h1>Access Granted</h1>
+                <p class="subtitle">You can now access the admin panel</p>
+            </div>
+            <div class="button-group">
+                <a href="/Html/login.html" class="btn btn-primary">Go to Login</a>
+                <a href="/Html/Product.html" class="btn btn-secondary">Go to Product Management</a>
+                <a href="/Html/index.html" class="btn btn-tertiary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+    <script src="/JavaScript/Admin.js"></script>
+</body>
+
+</html>
